@@ -129,11 +129,11 @@
           "url": "https://developer.android.com/jetpack/androidx/releases/compose-material3#1.5.0"
         },
         "material": {
-          "value": "32px",
+          "value": "48px",
           "engines": null
         },
         "status": {
-          "spec": "drift",
+          "spec": "match",
           "compose": "no-value"
         },
         "note": "",
@@ -7200,6 +7200,41 @@
         "issue": null
       },
       {
+        "id": "chips/m3/chips/gap/horizontal",
+        "property": "Gap horizontal",
+        "aspect": "spacing",
+        "m3Token": "md.comp.chips.gap.horizontal",
+        "case": "chips/set/rest",
+        "element": "set",
+        "variant": "flat",
+        "state": "rest",
+        "density": 0,
+        "spec": {
+          "value": "4dp",
+          "url": "https://m3.material.io/components/chips/specs",
+          "section": "Tokens & specs · md.comp.chips.gap.horizontal",
+          "read": "2026-12-06"
+        },
+        "compose": {
+          "value": null,
+          "file": null,
+          "symbol": null,
+          "line": null,
+          "url": "https://developer.android.com/jetpack/androidx/releases/compose-material3#1.5.0"
+        },
+        "material": {
+          "value": "8px",
+          "engines": null
+        },
+        "status": {
+          "spec": "drift",
+          "compose": "no-value"
+        },
+        "note": "",
+        "issue": null,
+        "candidate": true
+      },
+      {
         "id": "chips/m3/chips/height",
         "property": "Height",
         "aspect": "size",
@@ -7339,41 +7374,6 @@
         },
         "note": "",
         "issue": null
-      },
-      {
-        "id": "chips/m3/chips/input/padding/trailing",
-        "property": "Padding trailing",
-        "aspect": "spacing",
-        "m3Token": "md.comp.chips.input.padding.trailing",
-        "case": "input/rest",
-        "element": "action",
-        "variant": "flat",
-        "state": "rest",
-        "density": 0,
-        "spec": {
-          "value": "12dp",
-          "url": "https://m3.material.io/components/chips/specs",
-          "section": "Tokens & specs · md.comp.chips.input.padding.trailing",
-          "read": "2026-12-06"
-        },
-        "compose": {
-          "value": null,
-          "file": null,
-          "symbol": null,
-          "line": null,
-          "url": "https://developer.android.com/jetpack/androidx/releases/compose-material3#1.5.0"
-        },
-        "material": {
-          "value": "8px",
-          "engines": null
-        },
-        "status": {
-          "spec": "drift",
-          "compose": "no-value"
-        },
-        "note": "",
-        "issue": null,
-        "candidate": true
       },
       {
         "id": "chips/m3/chips/input/with-avatar/padding/leading",
@@ -8733,7 +8733,7 @@
         "aspect": "spacing",
         "m3Token": "md.comp.chips.with-trailing-icon.padding.trailing",
         "case": "input/trailing/rest",
-        "element": "action",
+        "element": "trailing target",
         "variant": "flat",
         "state": "rest",
         "density": 0,
@@ -11995,51 +11995,6 @@
         },
         "note": "Manual: the measured typography could not be resolved to a unique typescale value.",
         "issue": null
-      },
-      {
-        "id": "chips/m3/input-chip/outline/color",
-        "property": "Outline color",
-        "aspect": "colour",
-        "m3Token": "md.comp.input-chip.outline.color",
-        "case": "input/rest",
-        "element": "chip",
-        "variant": "flat",
-        "state": "rest",
-        "density": 0,
-        "spec": {
-          "value": "Outline",
-          "url": "https://m3.material.io/components/chips/specs",
-          "section": "Tokens & specs · md.comp.input-chip.outline.color",
-          "read": "2026-12-06",
-          "resolved": {
-            "light": "#79747E",
-            "dark": "#938F99",
-            "seed": "#707973"
-          }
-        },
-        "compose": {
-          "value": null,
-          "file": null,
-          "symbol": null,
-          "line": null,
-          "url": "https://developer.android.com/jetpack/androidx/releases/compose-material3#1.5.0"
-        },
-        "material": {
-          "value": "OutlineVariant",
-          "engines": null,
-          "resolved": {
-            "light": "#CAC4D0",
-            "dark": "#49454F",
-            "seed": "#BFC9C2"
-          }
-        },
-        "status": {
-          "spec": "drift",
-          "compose": "no-value"
-        },
-        "note": "",
-        "issue": null,
-        "candidate": true
       },
       {
         "id": "chips/m3/input-chip/outline/width",
@@ -15564,6 +15519,498 @@
         },
         "note": "",
         "issue": null
+      },
+      {
+        "id": "chips/probe/assist/label-font",
+        "property": "Label font · md.comp.assist-chip.label-text.font",
+        "aspect": "typography",
+        "m3Token": "md.comp.assist-chip.label-text.font",
+        "case": "probe/assist/rest",
+        "element": "label",
+        "m3Tokens": [
+          "md.comp.assist-chip.label-text.font"
+        ],
+        "variant": "assist",
+        "state": "label-font",
+        "density": 0,
+        "spec": {
+          "value": "Google Sans Text",
+          "url": "https://m3.material.io/components/chips/specs",
+          "section": "Tokens & specs · md.comp.assist-chip.label-text.font",
+          "read": "2026-12-06"
+        },
+        "compose": {
+          "value": null,
+          "file": null,
+          "symbol": null,
+          "line": null,
+          "url": "https://developer.android.com/jetpack/androidx/releases/compose-material3#1.5.0"
+        },
+        "material": {
+          "value": "Roboto, sans-serif",
+          "engines": null,
+          "resolved": {
+            "size": "14px",
+            "weight": "500",
+            "lineHeight": "20px",
+            "tracking": "0.1px"
+          }
+        },
+        "status": {
+          "spec": "drift",
+          "compose": "no-value"
+        },
+        "note": "The measured value could not be assigned a unique role.",
+        "issue": null,
+        "candidate": true
+      },
+      {
+        "id": "chips/probe/chips/label",
+        "property": "Label type · md.comp.chips.label-text",
+        "aspect": "typography",
+        "m3Token": "md.comp.chips.label-text",
+        "case": "probe/chips/rest",
+        "element": "label",
+        "m3Tokens": [
+          "md.comp.chips.label-text"
+        ],
+        "variant": "assist",
+        "state": "label",
+        "density": 0,
+        "spec": {
+          "value": "LabelLarge",
+          "url": "https://m3.material.io/components/chips/specs",
+          "section": "Tokens & specs · md.comp.chips.label-text",
+          "read": "2026-12-06"
+        },
+        "compose": {
+          "value": null,
+          "file": null,
+          "symbol": null,
+          "line": null,
+          "url": "https://developer.android.com/jetpack/androidx/releases/compose-material3#1.5.0"
+        },
+        "material": {
+          "value": "14px",
+          "engines": null,
+          "resolved": {
+            "size": "14px",
+            "weight": "500",
+            "lineHeight": "20px",
+            "tracking": "0.1px"
+          }
+        },
+        "status": {
+          "spec": "no-value",
+          "compose": "no-value"
+        },
+        "note": "Manual: the measured typography could not be resolved to a unique typescale value.",
+        "issue": null
+      },
+      {
+        "id": "chips/probe/chips/label-type",
+        "property": "Label type · md.comp.chips.label-text.type",
+        "aspect": "typography",
+        "m3Token": "md.comp.chips.label-text.type",
+        "case": "probe/chips/rest",
+        "element": "label",
+        "m3Tokens": [
+          "md.comp.chips.label-text.type"
+        ],
+        "variant": "assist",
+        "state": "label-type",
+        "density": 0,
+        "spec": {
+          "value": "LabelLarge",
+          "url": "https://m3.material.io/components/chips/specs",
+          "section": "Tokens & specs · md.comp.chips.label-text.type",
+          "read": "2026-12-06"
+        },
+        "compose": {
+          "value": null,
+          "file": null,
+          "symbol": null,
+          "line": null,
+          "url": "https://developer.android.com/jetpack/androidx/releases/compose-material3#1.5.0"
+        },
+        "material": {
+          "value": "14px",
+          "engines": null,
+          "resolved": {
+            "font": "Roboto, sans-serif",
+            "size": "14px",
+            "weight": "500",
+            "lineHeight": "20px",
+            "tracking": "0.1px"
+          }
+        },
+        "status": {
+          "spec": "drift",
+          "compose": "no-value"
+        },
+        "note": "The measured value could not be assigned a unique role.",
+        "issue": null,
+        "candidate": true
+      },
+      {
+        "id": "chips/probe/filter/label-font",
+        "property": "Label font · md.comp.filter-chip.label-text.font",
+        "aspect": "typography",
+        "m3Token": "md.comp.filter-chip.label-text.font",
+        "case": "probe/filter/rest",
+        "element": "label",
+        "m3Tokens": [
+          "md.comp.filter-chip.label-text.font"
+        ],
+        "variant": "filter",
+        "state": "label-font",
+        "density": 0,
+        "spec": {
+          "value": "Google Sans Text",
+          "url": "https://m3.material.io/components/chips/specs",
+          "section": "Tokens & specs · md.comp.filter-chip.label-text.font",
+          "read": "2026-12-06"
+        },
+        "compose": {
+          "value": null,
+          "file": null,
+          "symbol": null,
+          "line": null,
+          "url": "https://developer.android.com/jetpack/androidx/releases/compose-material3#1.5.0"
+        },
+        "material": {
+          "value": "Roboto, sans-serif",
+          "engines": null,
+          "resolved": {
+            "size": "14px",
+            "weight": "500",
+            "lineHeight": "20px",
+            "tracking": "0.1px"
+          }
+        },
+        "status": {
+          "spec": "drift",
+          "compose": "no-value"
+        },
+        "note": "The measured value could not be assigned a unique role.",
+        "issue": null,
+        "candidate": true
+      },
+      {
+        "id": "chips/probe/input/dragged-trailing-icon",
+        "property": "Dragged trailing icon colour · md.comp.input-chip.with-trailing-icon.dragged.trailing-icon.color",
+        "aspect": "colour",
+        "m3Token": "md.comp.input-chip.with-trailing-icon.dragged.trailing-icon.color",
+        "case": "probe/input/trailing/dragged",
+        "element": "trailing icon",
+        "variant": "input",
+        "state": "dragged-trailing-icon",
+        "density": 0,
+        "spec": {
+          "value": "OnSurfaceVariant",
+          "url": "https://m3.material.io/components/chips/specs",
+          "section": "Tokens & specs · md.comp.input-chip.with-trailing-icon.dragged.trailing-icon.color",
+          "read": "2026-12-06",
+          "resolved": {
+            "light": "#49454F",
+            "dark": "#CAC4D0",
+            "seed": "#404943"
+          }
+        },
+        "compose": {
+          "value": null,
+          "file": null,
+          "symbol": null,
+          "line": null,
+          "url": "https://developer.android.com/jetpack/androidx/releases/compose-material3#1.5.0"
+        },
+        "material": {
+          "value": "Primary",
+          "engines": null,
+          "resolved": {
+            "light": "#6750A4",
+            "dark": "#D0BCFF",
+            "seed": "#1F6A4E"
+          }
+        },
+        "status": {
+          "spec": "drift",
+          "compose": "no-value"
+        },
+        "note": "",
+        "issue": null,
+        "candidate": true
+      },
+      {
+        "id": "chips/probe/input/focus-leading-icon",
+        "property": "Focus leading icon colour · md.comp.input-chip.with-leading-icon.focus.leading-icon.color",
+        "aspect": "colour",
+        "m3Token": "md.comp.input-chip.with-leading-icon.focus.leading-icon.color",
+        "case": "probe/input/icon/focus",
+        "element": "leading icon",
+        "variant": "input",
+        "state": "focus-leading-icon",
+        "density": 0,
+        "spec": {
+          "value": "OnSurfaceVariant",
+          "url": "https://m3.material.io/components/chips/specs",
+          "section": "Tokens & specs · md.comp.input-chip.with-leading-icon.focus.leading-icon.color",
+          "read": "2026-12-06",
+          "resolved": {
+            "light": "#49454F",
+            "dark": "#CAC4D0",
+            "seed": "#404943"
+          }
+        },
+        "compose": {
+          "value": null,
+          "file": null,
+          "symbol": null,
+          "line": null,
+          "url": "https://developer.android.com/jetpack/androidx/releases/compose-material3#1.5.0"
+        },
+        "material": {
+          "value": "Primary",
+          "engines": null,
+          "resolved": {
+            "light": "#6750A4",
+            "dark": "#D0BCFF",
+            "seed": "#1F6A4E"
+          }
+        },
+        "status": {
+          "spec": "drift",
+          "compose": "no-value"
+        },
+        "note": "",
+        "issue": null,
+        "candidate": true
+      },
+      {
+        "id": "chips/probe/input/hover-leading-icon",
+        "property": "Hover leading icon colour · md.comp.input-chip.with-leading-icon.hover.leading-icon.color",
+        "aspect": "colour",
+        "m3Token": "md.comp.input-chip.with-leading-icon.hover.leading-icon.color",
+        "case": "probe/input/icon/hover",
+        "element": "leading icon",
+        "variant": "input",
+        "state": "hover-leading-icon",
+        "density": 0,
+        "spec": {
+          "value": "OnSurfaceVariant",
+          "url": "https://m3.material.io/components/chips/specs",
+          "section": "Tokens & specs · md.comp.input-chip.with-leading-icon.hover.leading-icon.color",
+          "read": "2026-12-06",
+          "resolved": {
+            "light": "#49454F",
+            "dark": "#CAC4D0",
+            "seed": "#404943"
+          }
+        },
+        "compose": {
+          "value": null,
+          "file": null,
+          "symbol": null,
+          "line": null,
+          "url": "https://developer.android.com/jetpack/androidx/releases/compose-material3#1.5.0"
+        },
+        "material": {
+          "value": "Primary",
+          "engines": null,
+          "resolved": {
+            "light": "#6750A4",
+            "dark": "#D0BCFF",
+            "seed": "#1F6A4E"
+          }
+        },
+        "status": {
+          "spec": "drift",
+          "compose": "no-value"
+        },
+        "note": "",
+        "issue": null,
+        "candidate": true
+      },
+      {
+        "id": "chips/probe/input/label-font",
+        "property": "Label font · md.comp.input-chip.label-text.font",
+        "aspect": "typography",
+        "m3Token": "md.comp.input-chip.label-text.font",
+        "case": "probe/input/rest",
+        "element": "label",
+        "m3Tokens": [
+          "md.comp.input-chip.label-text.font"
+        ],
+        "variant": "input",
+        "state": "label-font",
+        "density": 0,
+        "spec": {
+          "value": "Google Sans Text",
+          "url": "https://m3.material.io/components/chips/specs",
+          "section": "Tokens & specs · md.comp.input-chip.label-text.font",
+          "read": "2026-12-06"
+        },
+        "compose": {
+          "value": null,
+          "file": null,
+          "symbol": null,
+          "line": null,
+          "url": "https://developer.android.com/jetpack/androidx/releases/compose-material3#1.5.0"
+        },
+        "material": {
+          "value": "Roboto, sans-serif",
+          "engines": null,
+          "resolved": {
+            "size": "14px",
+            "weight": "500",
+            "lineHeight": "20px",
+            "tracking": "0.1px"
+          }
+        },
+        "status": {
+          "spec": "drift",
+          "compose": "no-value"
+        },
+        "note": "The measured value could not be assigned a unique role.",
+        "issue": null,
+        "candidate": true
+      },
+      {
+        "id": "chips/probe/input/outline-color",
+        "property": "Outline colour · md.comp.input-chip.outline.color",
+        "aspect": "colour",
+        "m3Token": "md.comp.input-chip.outline.color",
+        "case": "probe/input/rest",
+        "element": "chip",
+        "m3Tokens": [
+          "md.comp.input-chip.outline.color"
+        ],
+        "variant": "input",
+        "state": "outline-color",
+        "density": 0,
+        "spec": {
+          "value": "Outline",
+          "url": "https://m3.material.io/components/chips/specs",
+          "section": "Tokens & specs · md.comp.input-chip.outline.color",
+          "read": "2026-12-06",
+          "resolved": {
+            "light": "#79747E",
+            "dark": "#938F99",
+            "seed": "#707973"
+          }
+        },
+        "compose": {
+          "value": null,
+          "file": null,
+          "symbol": null,
+          "line": null,
+          "url": "https://developer.android.com/jetpack/androidx/releases/compose-material3#1.5.0"
+        },
+        "material": {
+          "value": "OutlineVariant",
+          "engines": null,
+          "resolved": {
+            "light": "#CAC4D0",
+            "dark": "#49454F",
+            "seed": "#BFC9C2"
+          }
+        },
+        "status": {
+          "spec": "drift",
+          "compose": "no-value"
+        },
+        "note": "",
+        "issue": null,
+        "candidate": true
+      },
+      {
+        "id": "chips/probe/input/pressed-leading-icon",
+        "property": "Pressed leading icon colour · md.comp.input-chip.with-leading-icon.pressed.leading-icon.color",
+        "aspect": "colour",
+        "m3Token": "md.comp.input-chip.with-leading-icon.pressed.leading-icon.color",
+        "case": "probe/input/icon/pressed",
+        "element": "leading icon",
+        "variant": "input",
+        "state": "pressed-leading-icon",
+        "density": 0,
+        "spec": {
+          "value": "OnSurfaceVariant",
+          "url": "https://m3.material.io/components/chips/specs",
+          "section": "Tokens & specs · md.comp.input-chip.with-leading-icon.pressed.leading-icon.color",
+          "read": "2026-12-06",
+          "resolved": {
+            "light": "#49454F",
+            "dark": "#CAC4D0",
+            "seed": "#404943"
+          }
+        },
+        "compose": {
+          "value": null,
+          "file": null,
+          "symbol": null,
+          "line": null,
+          "url": "https://developer.android.com/jetpack/androidx/releases/compose-material3#1.5.0"
+        },
+        "material": {
+          "value": "Primary",
+          "engines": null,
+          "resolved": {
+            "light": "#6750A4",
+            "dark": "#D0BCFF",
+            "seed": "#1F6A4E"
+          }
+        },
+        "status": {
+          "spec": "drift",
+          "compose": "no-value"
+        },
+        "note": "",
+        "issue": null,
+        "candidate": true
+      },
+      {
+        "id": "chips/probe/suggestion/label-font",
+        "property": "Label font · md.comp.suggestion-chip.label-text.font",
+        "aspect": "typography",
+        "m3Token": "md.comp.suggestion-chip.label-text.font",
+        "case": "probe/suggestion/rest",
+        "element": "label",
+        "m3Tokens": [
+          "md.comp.suggestion-chip.label-text.font"
+        ],
+        "variant": "suggestion",
+        "state": "label-font",
+        "density": 0,
+        "spec": {
+          "value": "Google Sans Text",
+          "url": "https://m3.material.io/components/chips/specs",
+          "section": "Tokens & specs · md.comp.suggestion-chip.label-text.font",
+          "read": "2026-12-06"
+        },
+        "compose": {
+          "value": null,
+          "file": null,
+          "symbol": null,
+          "line": null,
+          "url": "https://developer.android.com/jetpack/androidx/releases/compose-material3#1.5.0"
+        },
+        "material": {
+          "value": "Roboto, sans-serif",
+          "engines": null,
+          "resolved": {
+            "size": "14px",
+            "weight": "500",
+            "lineHeight": "20px",
+            "tracking": "0.1px"
+          }
+        },
+        "status": {
+          "spec": "drift",
+          "compose": "no-value"
+        },
+        "note": "The measured value could not be assigned a unique role.",
+        "issue": null,
+        "candidate": true
       },
       {
         "id": "chips/selected-colour/filter",
@@ -21186,7 +21633,7 @@
     ]
   },
   "provenance": {
-    "inputHash": "27d09ae035265f8678aeaf429a7b7b4e25e7e076b9c84df267791761488c9b6a",
-    "measurementHash": "79c7961d7cf7597de64be2661ba4f8518dd6d08716fc7dcce26a3c877cfdeae9"
+    "inputHash": "0fad56422513ccd1c0c447dbc613f72f2b44f29ad4a5c3aa753c8d06c6d84789",
+    "measurementHash": "73ed641d1b0deed9f0cd878c849accc937eb2da388c134ec2bb0262393a4d562"
   }
 }

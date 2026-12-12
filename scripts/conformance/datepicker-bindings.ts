@@ -28,8 +28,8 @@ export const datePickerCoverageSpecs: RowSpec[] = [
   ["modal/range-headline-tracking", "Range selection header headline tracking", "typography", "modal/range/day/light", css("headline", "letterSpacing")], // md.comp.date-picker.modal.range-selection.header.headline.tracking
   ["modal/range-headline-weight", "Range selection header headline weight", "typography", "modal/range/day/light", css("headline", "fontWeight")], // md.comp.date-picker.modal.range-selection.header.headline.weight
   ["modal/range-header-height", "Range selection header container height", "size", "modal/range/day/light", { part: "header", box: "height" }, "DatePickerModalTokens.RangeSelectionHeaderContainerHeight"], // md.comp.date-picker.modal.range-selection.header.container.height
-  ["modal/date-container-width", "Date container width", "size", "modal/single/day/light", { part: "dayLayer", box: "width" }, "DatePickerModalTokens.DateContainerWidth"], // md.comp.date-picker.modal.date.container.width
-  ["modal/date-container-height", "Date container height", "size", "modal/single/day/light", { part: "dayLayer", box: "height" }, "DatePickerModalTokens.DateContainerHeight"], // md.comp.date-picker.modal.date.container.height
+  ["modal/date-container-width", "Date container width", "size", "modal/single/day/light", css("selectedInk", "width"), "DatePickerModalTokens.DateContainerWidth"], // md.comp.date-picker.modal.date.container.width
+  ["modal/date-container-height", "Date container height", "size", "modal/single/day/light", css("selectedInk", "height"), "DatePickerModalTokens.DateContainerHeight"], // md.comp.date-picker.modal.date.container.height
   ["modal/date-container-corner", "Date container shape", "shape", "modal/single/day/light", corner("dayLayer"), "DatePickerModalTokens.DateContainerShape"], // md.comp.date-picker.modal.date.container.shape
   ["modal/date-selected-container-colour", "Date selected container color", "colour", "modal/single/day/light", colour("selectedInk"), "DatePickerModalTokens.DateSelectedContainerColor"], // md.comp.date-picker.modal.date.selected.container.color
   ["modal/date-today-outline-colour", "Date today container outline color", "colour", "modal/single/day/light", css("todayInk", "borderTopColor")], // md.comp.date-picker.modal.date.today.container.outline.color
@@ -113,7 +113,7 @@ export const datePickerCoverageSpecs: RowSpec[] = [
   ["docked/menu-list-item-label-size", "Menu list item label text size", "typography", "docked/single/month/light", css("monthItem", "fontSize")], // md.comp.date-picker.docked.menu.list-item.label-text.size
   ["docked/menu-list-item-label-tracking", "Menu list item label text tracking", "typography", "docked/single/month/light", css("monthItem", "letterSpacing")], // md.comp.date-picker.docked.menu.list-item.label-text.tracking
   ["docked/menu-list-item-selected-colour", "Menu list item selected container color", "colour", "docked/single/month/light", colour("selectedMonth")], // md.comp.date-picker.docked.menu.list-item.selected.container.color
-  ["docked/menu-list-item-icon-colour", "Menu list item selected leading icon color", "colour", "docked/single/year/light", css("year", "color")], // md.comp.date-picker.docked.menu.list-item.selected.leading-icon.color
+  ["docked/menu-list-item-icon-colour", "Menu list item selected leading icon color", "colour", "docked/single/year/light", css("yearLeadingIcon", "color")], // md.comp.date-picker.docked.menu.list-item.selected.leading-icon.color
   ["docked/menu-list-item-icon-size", "Menu list item selected leading icon size", "size", "docked/single/year/light", css("yearLeadingIcon", "width")], // md.comp.date-picker.docked.menu.list-item.selected.leading-icon.size
   ["input/container-width", "Container width", "size", "modal-input/single/day/light", { part: "surface", box: "width" }, "DateInputModalTokens.ContainerWidth"], // md.comp.date-input.modal.container.width
   ["input/container-height", "Container height", "size", "modal-input/single/day/light", { part: "surface", box: "height" }, "DateInputModalTokens.ContainerHeight"], // md.comp.date-input.modal.container.height
@@ -174,4 +174,12 @@ export const datePickerCoverageSpecs: RowSpec[] = [
   ["modal/year-unselected-focus-layer-colour", "Year selection year unselected focus state layer color", "colour", "modal/year-unselected/year/focus", colour("year.state-layer"), undefined, undefined, "md.comp.date-picker.modal.year-selection.year.unselected.focus.state-layer.color"], // md.comp.date-picker.modal.year-selection.year.unselected.focus.state-layer.color
   ["modal/year-unselected-hover-layer-colour", "Year selection year unselected hover state layer color", "colour", "modal/year-unselected/year/hover", colour("year.state-layer"), undefined, undefined, "md.comp.date-picker.modal.year-selection.year.unselected.hover.state-layer.color"], // md.comp.date-picker.modal.year-selection.year.unselected.hover.state-layer.color
   ["modal/year-unselected-pressed-layer-colour", "Year selection year unselected pressed state layer color", "colour", "modal/year-unselected/year/pressed", colour("year.state-layer"), undefined, undefined, "md.comp.date-picker.modal.year-selection.year.unselected.pressed.state-layer.color"], // md.comp.date-picker.modal.year-selection.year.unselected.pressed.state-layer.color
+
+  // Composite typography tokens (the 2026-12-09 ruling): the two .font tokens whose M3 value
+  // resolves (md.sys.typescale.<role>.font -> Google Sans Text) are bound as one typography
+  // row each, reading the part's computed font-family, size, weight, line-height and tracking;
+  // the row matches only when the identified role matches. The thirteen .type tokens pin a
+  // null M3 value and resolve noValue (outside the total) in the reference resolver.
+  ["docked/menu-button-label-font", "Menu button label text font", "typography", "docked/single/day/light", css("monthSelector", "fontFamily"), undefined, undefined, "md.comp.date-picker.docked.menu-button.label-text.font"], // md.comp.date-picker.docked.menu-button.label-text.font
+  ["modal/range-subhead-font", "Range selection month subhead font", "typography", "fullscreen/range/day/light", css("subhead", "fontFamily"), undefined, undefined, "md.comp.date-picker.modal.range-selection.month.subhead.font"], // md.comp.date-picker.modal.range-selection.month.subhead.font
 ];

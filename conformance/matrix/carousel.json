@@ -402,11 +402,11 @@
           "url": "https://github.com/androidx/androidx/blob/919e948eaa351c590e7e6fc89d4014fad7a6e78c/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/carousel/Carousel.kt#L819"
         },
         "material": {
-          "value": "8px",
+          "value": "8.01px",
           "engines": null
         },
         "status": {
-          "spec": "match",
+          "spec": "drift",
           "compose": "drift"
         },
         "note": "Compose has a configurable gap or content padding. This row compares default values. The reference choice is pending.",
@@ -502,21 +502,20 @@
           "url": "https://developer.android.com/jetpack/androidx/releases/compose-material3#1.5.0"
         },
         "material": {
-          "value": "SurfaceContainer",
+          "value": "Surface",
           "engines": null,
           "resolved": {
-            "light": "#F3EDF7",
-            "dark": "#211F26",
-            "seed": "#EAEFEA"
+            "light": "#FEF7FF",
+            "dark": "#141218",
+            "seed": "#F5FBF5"
           }
         },
         "status": {
-          "spec": "drift",
+          "spec": "match",
           "compose": "no-value"
         },
         "note": "",
-        "issue": null,
-        "candidate": true
+        "issue": null
       },
       {
         "id": "carousel/m3/carousel-item/container/elevation",
@@ -695,16 +694,15 @@
           "url": "https://developer.android.com/jetpack/androidx/releases/compose-material3#1.5.0"
         },
         "material": {
-          "value": "0px",
+          "value": "2px",
           "engines": null
         },
         "status": {
-          "spec": "drift",
+          "spec": "match",
           "compose": "no-value"
         },
         "note": "",
-        "issue": null,
-        "candidate": true
+        "issue": null
       },
       {
         "id": "carousel/m3/carousel-item/focus/indicator/thickness",
@@ -762,20 +760,19 @@
           "url": "https://developer.android.com/jetpack/androidx/releases/compose-material3#1.5.0"
         },
         "material": {
-          "value": "Level0",
+          "value": "Level1",
           "engines": null,
           "resolved": {
-            "elevation": "0dp",
-            "shadow": "none"
+            "elevation": "1dp",
+            "shadow": "rgba(0, 0, 0, 0.3) 0px 1px 2px 0px, rgba(0, 0, 0, 0.15) 0px 1px 3px 1px"
           }
         },
         "status": {
-          "spec": "drift",
+          "spec": "match",
           "compose": "no-value"
         },
         "note": "",
-        "issue": null,
-        "candidate": true
+        "issue": null
       },
       {
         "id": "carousel/m3/carousel-item/pressed/container/elevation",
@@ -941,7 +938,7 @@
     ]
   },
   "provenance": {
-    "inputHash": "4261ffe64d17df2da7239c97303c700965bd55e3956aeb8c859e4df818bdda0b",
-    "measurementHash": "088eaf8a200add06cc4ea0e1dd79306d1f2ca99caa33fe4defc1b227e9a70cd9"
+    "inputHash": "a0624a91c085c3d959f9834aaeba65092e1efc57afb53418c7a4f3618999e973",
+    "measurementHash": "444bee4f062c3fc4b2ae5403f4d321200db5e753a11b988d3fb6f9a7e880bf73"
   }
 }

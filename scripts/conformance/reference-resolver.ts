@@ -6,10 +6,10 @@ import pins from "../../conformance/reference-pins.json";
 
 const root = join(import.meta.dir, "../..");
 
-export type ResolutionState = "measured" | "not-yet-measured" | "not-measurable" | "not-applicable" | "not-implemented" | "accepted-deviation";
+export type ResolutionState = "measured" | "not-yet-measured" | "not-measurable" | "not-applicable" | "not-implemented" | "accepted-deviation" | "no-value";
 type NotMeasurableReason = "motion" | "haptics" | "android-only" | "behaviour";
 export type ResolutionReason = NotMeasurableReason | "missing-measurement" | "unknown-token" |
-  "deprecated" | "superseded" | "not-applicable" | "unimplemented-variant" | "accepted-deviation";
+  "deprecated" | "superseded" | "not-applicable" | "unimplemented-variant" | "accepted-deviation" | "no-value";
 export type ValueSource =
   | { kind: "m3"; snapshot: string; date: string; sha256: string; carbon?: string }
   | { kind: "compose"; version: string; commit: string };
@@ -115,11 +115,32 @@ const notApplicableByPage: ReadonlyArray<{ cataloguePage: string; pattern: RegEx
     pattern: /^md\.comp\.button\.[^.]+\.(?:selected|unselected)\./,
     reason: "Not applicable to split button: unlike toggle buttons, the split button color doesn't change when selected; only a state layer is applied (https://m3.material.io/components/split-button/specs, read 2026-12-09).",
   },
+  {
+    cataloguePage: "date-pickers",
+    pattern: /^md\.comp\.date-(?:picker|input)\..+\.type$/,
+    reason: "noValue (composite-typography ruling, 2026-12-09): the composite .type token's M3 value does not resolve (pinned null in the catalogue, https://m3.material.io/components/date-pickers/specs, read 2026-12-06); its individual metrics — size, weight, line-height, tracking, color — are measured as distinct tokens. Outside the total.",
+  },
+  {
+    cataloguePage: "time-pickers",
+    pattern: /^md\.comp\.time-picker\.clock-dial\.(?:shape|color)\.ignore$/,
+    reason: "Not applicable: M3 spec table marks these two clock-dial entries .ignore (https://m3.material.io/components/time-pickers/specs, read 2026-12-06).",
+  },
+];
+/** M3 spec spelling typos that duplicate a correctly spelled catalogue token. Each is counted
+ * once through the correctly spelled token's row, so it leaves the denominator like not-applicable
+ * and names the duplicate as its replacement. */
+const specSpellingTypos: ReadonlyArray<{ pattern: RegExp; replacementFor: (token: string) => string; reason: string }> = [
+  {
+    pattern: /^md\.comp\.date-picker\.modal\.range-selection\.date\.in-range\.(?:hover|focus|pressed)\.state-layer\.opcaity$/,
+    replacementFor: token => token.replace("opcaity", "opacity"),
+    reason: "M3 spec spelling typo duplicating the correctly spelled .state-layer.opacity token (https://m3.material.io/components/date-pickers/specs, read 2026-12-06); counted once.",
+  },
 ];
 /** Rows the accepted-deviation ruling covers: kept in the denominator, outside measured, with the reason.
  * M3 replaced the surface-tint overlay with the surface-container roles, which this library paints
  * directly, so no separate tint layer is painted. The superseded baseline sets keep their
- * not-applicable state: they leave the denominator under their own rule. */
+ * not-applicable state: they leave the denominator under their own rule. The two date picker rows
+ * follow the design decisions #1069 and #1074. */
 const acceptedDeviations: ReadonlyArray<{ pattern: RegExp; key: string; issue?: number; reason: string }> = [
   {
     pattern: /\.surface-tint-layer\.color$/,
@@ -127,8 +148,20 @@ const acceptedDeviations: ReadonlyArray<{ pattern: RegExp; key: string; issue?: 
     issue: 1239,
     reason: "Accepted deviation: M3 replaced the surface-tint overlay with the surface-container roles, which the library paints directly, so no separate tint layer is painted.",
   },
+  {
+    pattern: /^md\.comp\.date-picker\.modal\.container\.height$/,
+    key: "datepicker/modal-height",
+    issue: 1069,
+    reason: "Accepted deviation: M3's modal container height reads 524dp, but M3 accessibility asks for 48dp day targets and six weeks do not fit in 524; Compose uses 568dp. The library keeps 568dp (#1069, closed not planned 2026-12-09).",
+  },
+  {
+    pattern: /^md\.comp\.date-picker\.modal\.range-selection\.active-indicator\.container\.shape$/,
+    key: "datepicker/range-band",
+    issue: 1074,
+    reason: "Accepted deviation: M3's range diagrams draw a continuous band and Compose draws a rect, which leaves the corner-full token unused; the library keeps the square band (#1074, closed not planned 2026-12-09).",
+  },
 ];
-const missingVariants = [
+const missingVariants: ReadonlyArray<{ pattern: RegExp; key: string; issue: number; reason?: string }> = [
   { pattern: /^md\.comp\.fab\.branded\./, key: "fab/branded", issue: 1125 },
   { pattern: /^md\.comp\.extended-fab\.branded\./, key: "extended-fab/branded", issue: 1126 },
   { pattern: /^md\.comp\.full-screen-dialog\.header\.action\./, key: "dialog/fullscreen-header-action", issue: 981 },
@@ -146,6 +179,24 @@ const missingVariants = [
     pattern: /^(?:md\.comp\.menus\.(?:[\w-]+\.)*menu-item\.(?:[\w-]+\.)*trailing-icon\.|md\.comp\.menu\.list-item\.with-trailing-icon\.)/,
     key: "menu/trailing-icon-slot",
     issue: 1136,
+  },
+  {
+    pattern: /^md\.comp\.(?:filled|outlined|elevated)-card\.icon\.size$/,
+    key: "card/owned-icon",
+    issue: 1378,
+    reason: "Card paints no token-sized icon of its own. Header and footer actions append caller-supplied content (src/components/card/content.ts:187–197 and 257–267).",
+  },
+  {
+    pattern: /^md\.comp\.carousel-item\.container\.shadow-color$/,
+    key: "carousel/item-rest-shadow",
+    issue: 1380,
+    reason: "The carousel item at rest paints a surface fill with no elevation shadow (src/styles/components/_carousel.scss:60–71).",
+  },
+  {
+    pattern: /^md\.comp\.menus\.(?:standard|vibrant)\.section-label-text\.color$/,
+    key: "menu/section-label",
+    issue: 1383,
+    reason: "The menu has no section-label element.",
   },
   {
     pattern: /^md\.comp\.carousel-item\.(?:hover|focus|pressed)\.state-layer\.(?:color|opacity)$/,
@@ -196,13 +247,44 @@ const missingVariants = [
     pattern: /^md\.comp\.slider\.with-overlap\.handle\.outline\.(?:width|color)$/,
     key: "slider/overlap-handle-outline",
     issue: 1167,
-  },  { pattern: /^md\.comp\.fab\.surface\./, key: "fab/surface", issue: 1154 },
+  },  { pattern: /^md\.comp\.(?:extended-)?fab\.surface\./, key: "fab/surface", issue: 1154 },
   { pattern: /^md\.comp\.(?:elevated|filled|outlined)-card\.icon\.color$/, key: "card/icon", issue: 1155 },
   { pattern: /^md\.comp\.(?:outlined|filled)-select\.text-field\.(?:error\.)?(?:hover\.|focus\.|disabled\.)?leading-icon\.(?:color|opacity|size)$/, key: "select/leading-icon", issue: 1168 },
   { pattern: /^md\.comp\.app-bar\.(?:small|medium|large)\.subtitle\.font$/, key: "app-bar/subtitle", issue: 1236 },
   { pattern: /^md\.comp\.sheet\.side\.detached\.container\.shape$/, key: "side-sheet/detached", issue: 1237 },
-  { pattern: /^md\.comp\.dialog\.with-icon\.icon\.color$/, key: "dialog/with-icon", issue: 1238 },
-  { pattern: /^md\.comp\.full-screen-dialog\.header\.on-scroll\.container\.color$/, key: "full-screen-dialog/on-scroll", issue: 1238 },
+  {
+    pattern: /^md\.comp\.sheet\.side\.docked\.divider\.color$/,
+    key: "side-sheet/docked-divider",
+    issue: 1379,
+    reason: "The docked side sheet does not paint a divider.",
+  },
+  {
+    pattern: /^md\.comp\.switch\.handle\.shadow-color$/,
+    key: "switch/handle-shadow",
+    issue: 1393,
+    reason: "The switch handle does not paint a shadow.",
+  },
+  { pattern: /^md\.comp\.dialog\.with-icon\.icon\.(?:color|size)$/, key: "dialog/with-icon", issue: 1238 },
+  { pattern: /^md\.comp\.full-screen-dialog\.(?:header\.on-scroll\.container\.(?:color|elevation)|action-bar\.on-scroll\.container\.elevation)$/, key: "full-screen-dialog/on-scroll", issue: 1238 },
+  { pattern: /^md\.comp\.(?:filled|outlined)-autocomplete\.menu\./, key: "text-field/autocomplete-menu", issue: 1306 },
+  {
+    pattern: /^md\.comp\.date-picker\.docked\.menu-button\.disabled\.icon\.(?:color|opacity)$/,
+    key: "date-picker/disabled-menu-button-icon",
+    issue: 1312,
+  },
+  { pattern: /^md\.comp\.rich-tooltip\.subhead\./, key: "tooltip/subhead", issue: 1158 },
+  { pattern: /^md\.comp\.rich-tooltip\.action\./, key: "tooltip/action", issue: 1159 },
+  {
+    pattern: /^md\.comp\.time-pickers\.(?:dial\.(?!selector\.transition$)|inline\.(?:scroll-field\.items\.gap$|period-selector\.(?:width|selected\.shape)$))/,
+    key: "time-pickers/expressive-dial-layout",
+    issue: 1318,
+  },
+  { pattern: /^md\.comp\.(?:filled|outlined)-select\.menu\.list-item\.with-trailing-icon\.trailing-icon\.(?:color|size)$/, key: "select/menu-trailing-icon", issue: 1334 },
+  {
+    pattern: /^md\.comp\.scroll-field\.container-(?:3|4)-digits\.min-width$/,
+    key: "scroll-field/multi-digit-widths",
+    issue: 1354,
+  },
 
 ] as const;
 
@@ -291,7 +373,7 @@ export function resolveReference(raw: string | null): ExpectedValue {
 }
 
 const measurementLimits: Record<NotMeasurableReason, string> = {
-  motion: "The token describes motion, outside the static matrix measurement.",
+  motion: "Spring physics: no CSS property can carry it; the token is measured through the runtime motion tokens after #1176.",
   haptics: "A browser style measurement cannot establish haptic feedback.",
   "android-only": "The token describes an Android-only feature.",
   behaviour: "The token describes behaviour, outside the style measurement.",
@@ -329,21 +411,42 @@ function resolveEntry(entry: CatalogueEntry, measured: boolean): Resolution {
     reasonCode: "not-applicable",
     reason: pageNotApplicable.reason,
   };
+  const typo = specSpellingTypos.find(rule => rule.pattern.test(token));
+  if (typo) return {
+    ...base, state: "not-applicable", inDenominator: false,
+    reasonCode: "not-applicable",
+    reason: typo.reason,
+    replacement: typo.replacementFor(token),
+  };
   const deviation = acceptedDeviations.find(candidate => candidate.pattern.test(token));
   if (deviation) return {
     ...base, state: "accepted-deviation", reasonCode: "accepted-deviation",
     reason: deviation.reason, issueKey: deviation.key,
     ...(deviation.issue !== undefined && { issue: deviation.issue }),
   };
+  if (/^md\.comp\.rich-tooltip\.(?:supporting-text|subhead|action\.label-text)\.type$/.test(token) && value.value === null) {
+    return {
+      ...base, state: "no-value", inDenominator: false, reasonCode: "no-value",
+      reason: "Composite typography token has no resolved M3 typescale value.",
+    };
+  }
   const variant = missingVariants.find(gap => gap.pattern.test(token));
   if (variant) return {
     ...base, state: "not-implemented", reasonCode: "unimplemented-variant",
-    reason: "The current M3 variant is missing from the library", issue: variant.issue, issueKey: variant.key,
+    reason: variant.reason ?? "The current M3 variant is missing from the library",
+    ...(variant.issue !== undefined && { issue: variant.issue }),
+    issueKey: variant.key,
   };
   const reasonCode = cannotMeasure(entry);
   if (reasonCode) return { ...base, state: "not-measurable", reasonCode, reason: measurementLimits[reasonCode] };
-  return measured ? { ...base, state: "measured" }
-    : { ...base, state: "not-yet-measured", reasonCode: "missing-measurement" };
+  if (measured) return { ...base, state: "measured" };
+  if (entry.value === null) {
+    return {
+      ...base, state: "no-value", inDenominator: false, reasonCode: "no-value",
+      reason: "Committed M3 catalogue carries no resolved value for this token (a null reference value yields no-value).",
+    };
+  }
+  return { ...base, state: "not-yet-measured", reasonCode: "missing-measurement" };
 }
 
 export function resolveToken(token: string, { cataloguePage, measured }: ResolutionContext = {}): Resolution {

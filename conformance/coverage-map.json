@@ -301,7 +301,6 @@
     },
     "ExtendedFabPrimaryTokens.kt": {
       "unmeasured": [
-        "LabelTextFont",
         "LoweredContainerElevation",
         "LoweredFocusContainerElevation",
         "LoweredHoverContainerElevation",
@@ -314,9 +313,7 @@
   },
   "fab": {
     "FabBaselineTokens.kt": {
-      "unmeasured": [
-        "ContainerShape"
-      ]
+      "unmeasured": []
     },
     "FabLargeTokens.kt": {
       "unmeasured": []
@@ -329,19 +326,12 @@
       "unmeasured": []
     },
     "FabSmallTokens.kt": {
-      "unmeasured": [
-        "ContainerHeight",
-        "ContainerShape",
-        "ContainerWidth",
-        "IconSize"
-      ]
+      "unmeasured": []
     }
   },
   "fab-menu": {
     "FabMenuBaselineTokens.kt": {
-      "unmeasured": [
-        "CloseButtonBetweenSpace"
-      ]
+      "unmeasured": []
     }
   },
   "icon-button": {
@@ -505,10 +495,6 @@
   "loading-indicator": {
     "LoadingIndicatorTokens.kt": {
       "unmeasured": [
-        "ActiveIndicatorColor",
-        "ActiveSize",
-        "ContainedActiveColor",
-        "ContainedContainerColor",
         "ContainerShape"
       ]
     }

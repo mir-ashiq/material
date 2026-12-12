@@ -2920,6 +2920,252 @@
         "issue": null
       },
       {
+        "id": "dialog/probe/basic/action-label-font",
+        "property": "Action label font",
+        "aspect": "typography",
+        "m3Token": "md.comp.dialog.action.label-text.font",
+        "case": "probe/basic/rest",
+        "element": "action",
+        "variant": "basic",
+        "state": "action-label-font",
+        "density": 0,
+        "spec": {
+          "value": "Google Sans Text",
+          "url": "https://m3.material.io/components/dialogs/specs",
+          "section": "Tokens & specs · md.comp.dialog.action.label-text.font",
+          "read": "2026-12-06"
+        },
+        "compose": {
+          "value": null,
+          "file": null,
+          "symbol": null,
+          "line": null,
+          "url": "https://developer.android.com/jetpack/androidx/releases/compose-material3#1.5.0"
+        },
+        "material": {
+          "value": "Roboto, sans-serif",
+          "engines": null,
+          "resolved": {
+            "size": "14px",
+            "weight": "500",
+            "lineHeight": "20px",
+            "tracking": "0.1px"
+          }
+        },
+        "status": {
+          "spec": "drift",
+          "compose": "no-value"
+        },
+        "note": "The measured value could not be assigned a unique role.",
+        "issue": null,
+        "candidate": true
+      },
+      {
+        "id": "dialog/probe/basic/headline-font",
+        "property": "Headline font",
+        "aspect": "typography",
+        "m3Token": "md.comp.dialog.headline.font",
+        "case": "probe/basic/rest",
+        "element": "headline",
+        "variant": "basic",
+        "state": "headline-font",
+        "density": 0,
+        "spec": {
+          "value": "Google Sans",
+          "url": "https://m3.material.io/components/dialogs/specs",
+          "section": "Tokens & specs · md.comp.dialog.headline.font",
+          "read": "2026-12-06"
+        },
+        "compose": {
+          "value": null,
+          "file": null,
+          "symbol": null,
+          "line": null,
+          "url": "https://developer.android.com/jetpack/androidx/releases/compose-material3#1.5.0"
+        },
+        "material": {
+          "value": "HeadlineSmall",
+          "engines": null,
+          "resolved": {
+            "size": "24px",
+            "weight": "400",
+            "lineHeight": "32px",
+            "tracking": "0px"
+          }
+        },
+        "status": {
+          "spec": "drift",
+          "compose": "no-value"
+        },
+        "note": "",
+        "issue": null,
+        "candidate": true
+      },
+      {
+        "id": "dialog/probe/basic/subhead-font",
+        "property": "Subhead font",
+        "aspect": "typography",
+        "m3Token": "md.comp.dialog.subhead.font",
+        "case": "probe/basic/subhead",
+        "element": "subhead",
+        "variant": "basic",
+        "state": "subhead-font",
+        "density": 0,
+        "spec": {
+          "value": "Google Sans",
+          "url": "https://m3.material.io/components/dialogs/specs",
+          "section": "Tokens & specs · md.comp.dialog.subhead.font",
+          "read": "2026-12-06"
+        },
+        "compose": {
+          "value": null,
+          "file": null,
+          "symbol": null,
+          "line": null,
+          "url": "https://developer.android.com/jetpack/androidx/releases/compose-material3#1.5.0"
+        },
+        "material": {
+          "value": "BodyMedium",
+          "engines": null,
+          "resolved": {
+            "size": "14px",
+            "weight": "400",
+            "lineHeight": "20px",
+            "tracking": "0.25px"
+          }
+        },
+        "status": {
+          "spec": "drift",
+          "compose": "no-value"
+        },
+        "note": "",
+        "issue": null,
+        "candidate": true
+      },
+      {
+        "id": "dialog/probe/basic/supporting-text-font",
+        "property": "Supporting text font",
+        "aspect": "typography",
+        "m3Token": "md.comp.dialog.supporting-text.font",
+        "case": "probe/basic/rest",
+        "element": "supporting-text",
+        "variant": "basic",
+        "state": "supporting-text-font",
+        "density": 0,
+        "spec": {
+          "value": "Google Sans Text",
+          "url": "https://m3.material.io/components/dialogs/specs",
+          "section": "Tokens & specs · md.comp.dialog.supporting-text.font",
+          "read": "2026-12-06"
+        },
+        "compose": {
+          "value": null,
+          "file": null,
+          "symbol": null,
+          "line": null,
+          "url": "https://developer.android.com/jetpack/androidx/releases/compose-material3#1.5.0"
+        },
+        "material": {
+          "value": "BodyMedium",
+          "engines": null,
+          "resolved": {
+            "size": "14px",
+            "weight": "400",
+            "lineHeight": "20px",
+            "tracking": "0.25px"
+          }
+        },
+        "status": {
+          "spec": "drift",
+          "compose": "no-value"
+        },
+        "note": "",
+        "issue": null,
+        "candidate": true
+      },
+      {
+        "id": "dialog/probe/fullscreen/action-label-font",
+        "property": "Action bar label font",
+        "aspect": "typography",
+        "m3Token": "md.comp.full-screen-dialog.action-bar.label-text.font",
+        "case": "probe/fullscreen/rest",
+        "element": "action-bar.label-text",
+        "variant": "fullscreen",
+        "state": "action-label-font",
+        "density": 0,
+        "spec": {
+          "value": "Google Sans Text",
+          "url": "https://m3.material.io/components/dialogs/specs",
+          "section": "Tokens & specs · md.comp.full-screen-dialog.action-bar.label-text.font",
+          "read": "2026-12-06"
+        },
+        "compose": {
+          "value": null,
+          "file": null,
+          "symbol": null,
+          "line": null,
+          "url": "https://developer.android.com/jetpack/androidx/releases/compose-material3#1.5.0"
+        },
+        "material": {
+          "value": "Roboto, sans-serif",
+          "engines": null,
+          "resolved": {
+            "size": "14px",
+            "weight": "500",
+            "lineHeight": "20px",
+            "tracking": "0.1px"
+          }
+        },
+        "status": {
+          "spec": "drift",
+          "compose": "no-value"
+        },
+        "note": "The measured value could not be assigned a unique role.",
+        "issue": null,
+        "candidate": true
+      },
+      {
+        "id": "dialog/probe/fullscreen/header-headline-font",
+        "property": "Header headline font",
+        "aspect": "typography",
+        "m3Token": "md.comp.full-screen-dialog.header.headline.font",
+        "case": "probe/fullscreen/rest",
+        "element": "header.headline",
+        "variant": "fullscreen",
+        "state": "header-headline-font",
+        "density": 0,
+        "spec": {
+          "value": "Google Sans",
+          "url": "https://m3.material.io/components/dialogs/specs",
+          "section": "Tokens & specs · md.comp.full-screen-dialog.header.headline.font",
+          "read": "2026-12-06"
+        },
+        "compose": {
+          "value": null,
+          "file": null,
+          "symbol": null,
+          "line": null,
+          "url": "https://developer.android.com/jetpack/androidx/releases/compose-material3#1.5.0"
+        },
+        "material": {
+          "value": "TitleLarge",
+          "engines": null,
+          "resolved": {
+            "size": "22px",
+            "weight": "400",
+            "lineHeight": "28px",
+            "tracking": "0px"
+          }
+        },
+        "status": {
+          "spec": "drift",
+          "compose": "no-value"
+        },
+        "note": "",
+        "issue": null,
+        "candidate": true
+      },
+      {
         "id": "dialog/title-body-spacing/basic",
         "property": "Title to body spacing",
         "aspect": "spacing",
@@ -2953,7 +3199,7 @@
     ]
   },
   "provenance": {
-    "inputHash": "3b2618b4d27ae4833df667365c38bf6ad4a7b642c584cf9e085e299b1c2708ad",
-    "measurementHash": "681970b40f8110a791d162858e8c8e37708817e9e5a1641ca828b132f73fd898"
+    "inputHash": "a01ea20c0622d41aa1600d89c0a20f2d748645dc7396b0a66560691acb030606",
+    "measurementHash": "e557596d5689ba155b3c65338d2a89951a0dc81700f515141ec1be47b1cf523a"
   }
 }

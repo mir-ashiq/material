@@ -155,7 +155,7 @@ const measure = (page: Page, last: number, vertical: boolean, atEnd: boolean, {
         const end = (vertical ? node.bottom - bounds.top : rtl ? bounds.right - node.left : node.right - bounds.left) - inset;
         return {
           index: Number(element.dataset.index), start, end,
-          visible: style.visibility === "visible" && style.display !== "none",
+          visible: style.visibility === "visible" && style.display !== "none" && !element.hasAttribute("data-offscreen"),
           corner: Number.parseFloat(style.borderTopLeftRadius),
         };
       });
@@ -218,9 +218,12 @@ const run = async (browser: Browser, engine: string, reducedMotion: "no-preferen
         if (vertical) {
           near("vertical gap", end.gap, spec.gap);
         } else {
-          // Reduced-motion hero layouts have no painted adjacent item at rest.
-          if (reducedMotion === "no-preference" || (start.paints && start.adjacentPaints)) {
-            near("gap at rest", start.gap, spec.gap);
+          near("gap at rest", start.gap, spec.gap);
+          if (reducedMotion === "reduce" && (variant === "hero" || variant === "hero-center")) {
+            if (!start.adjacentPaints) failures.push(`${label}: reduced-motion hero must show the next item partially on screen`);
+            else if (start.sizes.length >= 2 && Math.abs(start.sizes[0]! - start.sizes[1]!) > 0.5) {
+              failures.push(`${label}: reduced-motion hero items must be the same size (${start.sizes[0]} vs ${start.sizes[1]})`);
+            }
           }
           near("top padding", start.top, spec.block);
           near("bottom padding", start.bottom, spec.block);

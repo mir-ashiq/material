@@ -44,19 +44,7 @@ const tables: ComponentTables = {
     "md.comp.switch.track.width": "switch/track-width",
   },
   manual: [
-    { suffix: "handle.shadow-color", reason: "The handle at rest has no elevation shadow paint." },
-    {
-      suffix: "md.comp.switch.handle.width",
-      reason: "Common handle token (20dp) paints no documented handle state; per-state handle tokens cover the measured sizes.",
-    },
-    {
-      suffix: "md.comp.switch.handle.height",
-      reason: "Common handle token (20dp) paints no documented handle state; per-state handle tokens cover the measured sizes.",
-    },
-    {
-      suffix: "md.comp.switch.handle.elevation",
-      reason: "Common handle token (Level1) paints no documented handle state; per-state handle tokens cover the measured states.",
-    },
+    { suffix: "handle.shadow-color", reason: "The handle paints no shadow, so the state-free shadow colour has nothing to sample." },
   ],
 };
 

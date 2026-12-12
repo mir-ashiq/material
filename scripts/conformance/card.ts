@@ -41,12 +41,17 @@ const cases: Case[] = variants.flatMap(variant =>
     parts: [...parts, ...(state === "hover" || state === "pressed" || state === "focus"
       ? [{ name: "activeState", selector: `.mtrl-card:${state === "pressed" ? "active" : state === "focus" ? "focus-visible" : "hover"}` }]
       : [])],
-    // The card paints its container fill directly, and keyboard focus draws an
-    // outline ring: neither has a separately painted layer to read.
+    ...(state === "disabled"
+      ? { stateProbe: { target: { selector: ".mtrl-card" }, marker: { selector: ".mtrl-card.mtrl-card--state-disabled" } } }
+      : state === "dragged"
+        ? { stateProbe: { target: { selector: ".mtrl-card" }, marker: { selector: ".mtrl-card.mtrl-card--dragging" }, drag: { x: 40, y: 40 } } }
+        : {}),
+    // The card paints its container fill directly. Keyboard focus paints the
+    // outline ring on the card and leaves the state-layer pseudo unpainted.
     ...(state === "rest"
       ? { declaredGaps: [{ part: "surface-tint-layer", reason: "The card paints its container fill directly and has no separately painted surface tint layer.", disposition: "literal" as const }] }
       : state === "focus"
-        ? { declaredGaps: [{ part: "state-layer", reason: "Keyboard focus draws the card's outline ring without a separate painted state layer.", disposition: "literal" as const }] }
+        ? { declaredGaps: [{ part: "state-layer", reason: "Keyboard focus paints the outline ring on the card and does not paint the state-layer pseudo.", disposition: "literal" as const }] }
         : {}),
   }))),
 );
